@@ -1,6 +1,7 @@
 # `odd-lens-qec`: C++20 Min-Sum BP+OSD-0 Decoder, Exact Distance Certifier & Stim Generators for Compact qLDPC Codes
 
 [![CI](https://github.com/JVCSampaio/odd-lens-qec/actions/workflows/ci.yml/badge.svg)](https://github.com/JVCSampaio/odd-lens-qec/actions/workflows/ci.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24917152.svg)](https://doi.org/10.5281/zenodo.24917152)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![C++20](https://img.shields.io/badge/C%2B%2B-20-00599C.svg)](include/lens_qec.hpp)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-3776AB.svg)](pyproject.toml)
@@ -148,9 +149,21 @@ assert not np.any((Lx @ (e ^ e_hat)) & 1)
 
 ---
 
-## Citation & Archival (Zenodo DOI Ready)
+## Citation & Archival (Zenodo DOI)
 
-Citation metadata is provided in [`CITATION.cff`](CITATION.cff) and [`.zenodo.json`](.zenodo.json). Once release `v0.1.0` is archived on Zenodo, add the minted Zenodo DOI badge to the top of this README.
+`odd-lens-qec` v0.1.0 is archived on Zenodo with DOI **[10.5281/zenodo.24917152](https://doi.org/10.5281/zenodo.24917152)** (see [`CITATION.cff`](CITATION.cff)):
+
+```bibtex
+@software{sampaio_2026_odd_lens_qec,
+  author    = {Sampaio, Jo{\~a}o Vitor},
+  title     = {odd-lens-qec: C++20 Min-Sum BP+OSD-0 Decoder, Exact Distance Certifier \& Stim Generators for Compact qLDPC Codes},
+  version   = {v0.1.0},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24917152},
+  url       = {https://doi.org/10.5281/zenodo.24917152}
+}
+```
 
 ## Repository Structure
 
