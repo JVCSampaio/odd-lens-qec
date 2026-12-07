@@ -35,8 +35,11 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
-          $cxx = if (Get-Command g++ -ErrorAction SilentlyContinue) { "g++" } else { "clang++" }
-          & $cxx -O3 -std=c++20 -shared -Iinclude src/lens_qec_c_api.cpp -o python/odd_lens_qec/lens_qec.dll
+          if (Get-Command g++ -ErrorAction SilentlyContinue) {
+            & g++ -O3 -std=c++20 -shared -static -Iinclude src/lens_qec_c_api.cpp -o python/odd_lens_qec/lens_qec.dll
+          } else {
+            & clang++ -O3 -std=c++20 -shared -Iinclude src/lens_qec_c_api.cpp -o python/odd_lens_qec/lens_qec.dll
+          }
 
       - name: Run unit tests
         env:

@@ -39,7 +39,9 @@ def ensure_native_built() -> None:
         raise RuntimeError("No C++20 compiler (`g++` or `clang++`) found on PATH.")
     shared_flag = "-dynamiclib" if sys.platform == "darwin" else "-shared"
     cmd = [cxx, "-O3", "-march=native", "-std=c++20", shared_flag]
-    if sys.platform != "win32":
+    if sys.platform == "win32" and Path(cxx).stem.lower().startswith("g++"):
+        cmd.append("-static")
+    elif sys.platform != "win32":
         cmd.append("-fPIC")
     cmd += [f"-I{REPO_ROOT / 'include'}", str(REPO_ROOT / "src/lens_qec_c_api.cpp"), "-o", str(out_lib)]
     print(f"[BUILD] Compiling C++20 library -> {out_lib.name} ...")

@@ -6,7 +6,8 @@ $ErrorActionPreference = "Stop"
 
 $cxx = if (Get-Command clang++ -ErrorAction SilentlyContinue) { "clang++" } elseif (Get-Command g++ -ErrorAction SilentlyContinue) { "g++" } else { throw "No C++20 compiler (clang++ or g++) found on PATH." }
 Write-Host "[1/3] Compiling C++20 Min-Sum BP + OSD-0 & Exact Distance Certifier ($cxx) -> lens_qec.dll..." -ForegroundColor Cyan
-& $cxx -O3 -march=native -std=c++20 -shared -Iinclude src/lens_qec_c_api.cpp -o python/odd_lens_qec/lens_qec.dll
+$extra = if ($cxx -eq "g++") { @("-static") } else { @() }
+& $cxx -O3 -march=native -std=c++20 -shared @extra -Iinclude src/lens_qec_c_api.cpp -o python/odd_lens_qec/lens_qec.dll
 if ($LASTEXITCODE -ne 0) { throw "Compilation failed" }
 
 Write-Host "[2/3] Running unit tests..." -ForegroundColor Green
