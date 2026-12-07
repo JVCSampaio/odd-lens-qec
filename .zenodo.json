@@ -1,0 +1,42 @@
+{
+  "title": "odd-lens-qec: C++20 Min-Sum BP+OSD-0 Decoder, Exact Distance Certifier & Stim Generators for Compact qLDPC Codes",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Sampaio, João Vitor"
+    }
+  ],
+  "description": "Open-source C++20/Python library providing a header-only Normalized Min-Sum BP+OSD-0 decoder with Stim Detector Error Model (DEM) support, a mathematically exact bitmask minimum-distance certifier (zero ISD heuristics), conflict-free palindromic anti-hook Stim circuit generators, and depth-2 transversal CCZ fault-tolerance audits for odd-order 3D lens-space codes ([[81,3,5]], [[153,3,6]]) and non-abelian D6xZ4 2BGA codes ([[96,8,8]]).",
+  "license": "Apache-2.0",
+  "keywords": [
+    "quantum error correction",
+    "qLDPC",
+    "BP+OSD",
+    "Stim",
+    "transversal CCZ",
+    "3D twisted toric codes",
+    "two-block group algebra codes"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1103/PhysRevA.100.012312",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1103/PhysRevA.109.022414",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1038/s41586-024-07107-7",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.22331/q-2021-07-06-497",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ]
+}

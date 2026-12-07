@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+title: "odd-lens-qec: C++20 Min-Sum BP+OSD-0 Decoder, Exact Distance Certifier & Stim Generators for Compact qLDPC Codes"
+message: "If you use odd-lens-qec in your research, please cite this repository (and the Zenodo release DOI once minted)."
+type: software
+authors:
+  - family-names: "Sampaio"
+    given-names: "João Vitor"
+repository-code: "https://github.com/JVCSampaio/odd-lens-qec"
+version: "0.1.0"
+date-released: "2026-12-07"
+license: "Apache-2.0"
+keywords:
+  - quantum error correction
+  - qLDPC
+  - BP-OSD
+  - Stim
+  - transversal CCZ
+  - 3D lens-space codes
+  - two-block group algebra codes
+abstract: >-
+  Open-source C++20/Python library providing a header-only Normalized Min-Sum
+  BP+OSD-0 decoder with Stim Detector Error Model (DEM) support, a mathematically
+  exact bitmask minimum-distance certifier (zero ISD heuristics), conflict-free
+  anti-hook Stim circuit generators, and fault-tolerant depth-2 transversal CCZ
+  audits for odd-order 3D lens-space codes and non-abelian 2BGA qLDPC codes.

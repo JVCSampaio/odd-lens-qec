@@ -1,0 +1,31 @@
+# Compiled native libraries & C++ build artifacts
+*.so
+*.dll
+*.dylib
+*.o
+*.obj
+*.lib
+*.exp
+*.pdb
+*.exe
+
+# Python bytecode & packaging
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Editors & OS artifacts
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

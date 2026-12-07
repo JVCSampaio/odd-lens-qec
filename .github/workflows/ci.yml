@@ -1,0 +1,77 @@
+name: CI — Build, Exact Proofs, Stim & BP+OSD Tests
+
+on:
+  push:
+    branches: ["main", "master"]
+  pull_request:
+
+jobs:
+  build-and-verify:
+    name: ${{ matrix.os }} (Python ${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install NumPy
+        run: python -m pip install --upgrade pip numpy
+
+      - name: Compile C++20 native library (Unix)
+        if: runner.os != 'Windows'
+        run: make ARCH_FLAGS=""
+
+      - name: Compile C++20 native library (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $cxx = if (Get-Command g++ -ErrorAction SilentlyContinue) { "g++" } else { "clang++" }
+          & $cxx -O3 -std=c++20 -shared -Iinclude src/lens_qec_c_api.cpp -o python/odd_lens_qec/lens_qec.dll
+
+      - name: Run unit tests
+        env:
+          PYTHONPATH: python
+        run: python tests/test_qec_suite.py
+
+      - name: Run full verification & benchmark script
+        env:
+          PYTHONPATH: python
+        run: python scripts/verify_all_2min.py --shots 2000
+
+  stim-dem-integration:
+    name: Stim Circuit-Level DEM + C++20 BP+OSD-0 (Ubuntu)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install NumPy and Stim
+        run: python -m pip install --upgrade pip numpy stim
+
+      - name: Compile C++20 native library
+        run: make ARCH_FLAGS=""
+
+      - name: Run unit tests (including Stim DEM test)
+        env:
+          PYTHONPATH: python
+        run: python tests/test_qec_suite.py
+
+      - name: Run verification with live Stim DEM circuit decoding
+        env:
+          PYTHONPATH: python
+        run: python scripts/verify_all_2min.py --shots 2000 --stim-shots 500 --p-circ 0.001
