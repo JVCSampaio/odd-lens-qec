@@ -1,10 +1,11 @@
 cff-version: 1.2.0
 title: "odd-lens-qec: C++20 Min-Sum BP+OSD-0 Decoder, Exact Distance Certifier & Stim Generators for Compact qLDPC Codes"
-message: "If you use odd-lens-qec in your research, please cite this repository (and the Zenodo release DOI once minted)."
+message: "If you use odd-lens-qec in your research, please cite the archived release using the DOI below."
 type: software
 authors:
   - family-names: "Sampaio"
     given-names: "João Vitor"
+    orcid: "https://orcid.org/0009-0007-5090-0524"
 repository-code: "https://github.com/JVCSampaio/odd-lens-qec"
 doi: "10.5281/zenodo.24917152"
 version: "0.1.0"
