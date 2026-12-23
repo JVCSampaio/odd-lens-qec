@@ -1,4 +1,6 @@
-# `odd-lens-qec`: C++20 Min-Sum BP+OSD-0 Decoder, Exact Distance Certifier & Stim Generators for Compact qLDPC Codes
+# Odd-Lens QEC
+
+Build syndrome-extraction circuits, check code distances and decode errors for compact quantum LDPC codes. The C++20 decoder accepts Stim detector error models through a Python interface.
 
 [![CI](https://github.com/JVCSampaio/odd-lens-qec/actions/workflows/ci.yml/badge.svg)](https://github.com/JVCSampaio/odd-lens-qec/actions/workflows/ci.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24917152.svg)](https://doi.org/10.5281/zenodo.24917152)
@@ -7,10 +9,41 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-3776AB.svg)](pyproject.toml)
 [![Stim Compatible](https://img.shields.io/badge/Stim-DEM_Verified-1B9E77.svg)](stim_circuits/)
 
-`odd-lens-qec` is an open-source **C++20 / Python** suite for **exact algebraic distance certification**, **anti-hook conflict-free scheduling**, **deterministic Stim circuit generation**, and **real-time bit-packed C++20 Min-Sum BP + OSD-0 decoding** of compact quantum LDPC (qLDPC) codes:
+## Verify the examples
+
+Use Python 3.10+, NumPy and a C++20 compiler. Run these commands from the repository root to check the distance certificates, seven Stim circuits and 40,000 decoding trials.
+
+**Linux or macOS**
+
+```bash
+python3 -m pip install numpy
+make test
+make verify
+```
+
+**Windows PowerShell** with Clang or GCC on PATH
+
+```powershell
+python -m pip install numpy
+$env:PYTHONPATH = "python"
+python scripts/verify_all_2min.py
+python tests/test_qec_suite.py
+```
+
+For a scripted Windows build, see [build_windows.ps1](build_windows.ps1).
+
+Full **Stim** circuit-level DEM verification and plot regeneration:
+
+```bash
+pip install stim matplotlib
+PYTHONPATH=python python scripts/verify_all_2min.py --stim-shots 2000 --p-circ 0.001
+PYTHONPATH=python python scripts/plot_stim_benchmarks.py --shots 3000
+```
+
+## Decoder, certificates and supported codes
 
 1. **Header-only C++20 Normalized Min-Sum BP + Bit-Packed 64-bit OSD-0 decoder** (`include/lens_qec.hpp`) with zero-dependency Python `ctypes` bindings (`MinSumBpOsdDecoder`), zero heap allocations in the decoding loop, a trivial-syndrome fast path, and native support for heterogeneous per-fault LLR priors from **Stim Detector Error Models (DEMs)**.
-2. **Mathematically exact C++20 bitmask minimum-distance certifier** (exhaustive brute-force & meet-in-the-middle with programmatically verified automorphism orbits — **zero ISD heuristics, zero `<=` upper-bound caveats**).
+2. **C++20 minimum-distance certifier** using exhaustive search and meet-in-the-middle enumeration with verified automorphism orbits.
 3. **Stim-compatible, conflict-free syndrome-extraction circuit generators** and a pure-Python **exact reverse-time Pauli determinism prover** for:
    - **Odd-Order 3D Abelian Twisted Toric / Lens-Space Codes:** `[[81, 3, 5]]` ($d_Z=5$ exact, $d_X=14$, `4.63x` fewer qubits than 3D Cubic Toric) and `[[153, 3, 6]]` ($d_Z=6$ exact, `4.24x` fewer qubits than 3D Cubic Toric), with depth-2 transversal CCZ audits and anti-hook CNOT schedules.
    - **Non-Abelian Two-Block Group Algebra (2BGA) Code over $D_6 \times \mathbb{Z}_4$:** `[[96, 8, 8]]` ($d_X = d_Z = 8$ exact, check weight 6) with verified 384-element transitive automorphism group and conflict-free 6-tick schedules.
@@ -28,34 +61,6 @@ Key empirical takeaways from the circuit-level sweep:
 - **Anti-hook suppression on Odd 3D Lens `[[81, 3, 5]]`:** Our conflict-free anti-hook schedule (paired-axis Z-plaquettes preserving full $d_Z^{\text{circ}} = 5$ in X-memory + palindromic weight-6 X-stars) cuts block logical error rate by **`2.13x`** at $p = 5\times 10^{-4}$ (`0.00767` vs. `0.01633` for a naive corner-interleaved Z-schedule with $d_Z^{\text{circ}} = 3$) and pushes per-qubit-per-round error $\varepsilon_L$ below physical break-even at $p \le 5\times 10^{-4}$.
 - **Sub-threshold performance of Non-Abelian $D_6 \times \mathbb{Z}_4$ `[[96, 8, 8]]`:** Even over `R = 8` full syndrome-extraction rounds (vs. `R = 6` on IBM BB `[[72, 12, 6]]`), at $p = 5\times 10^{-4}$ `[[96, 8, 8]]` reaches $p_L = 6.7\times 10^{-4}$ and $\varepsilon_L = 1.0\times 10^{-5}$ per logical qubit per round (**`50x`** below physical noise and **`2.8x`** below IBM BB `[[72, 12, 6]]` at $p = 5\times 10^{-4}$).
 - **Single-shot Z-memory (`lens81_d5_Zmem_singleshot_R1.stim`):** At $p = 0.002$, `R = 1` achieves **`0 / 2,000` logical errors** with `99.0%` pure BP convergence in **`39 µs/shot`**.
-
----
-
-## 5-Second Reproducible Verification (`scripts/verify_all_2min.py`)
-
-Any reviewer can compile the C++20 library, re-certify every exact distance, verify all 7 `.stim` circuits, and run 40,000 C++20 BP+OSD-0 decoding shots in **< 5 seconds** (only `g++`/`clang++` + `numpy` required):
-
-```bash
-# Linux / macOS
-make test
-make verify
-
-# Windows (PowerShell — auto-compiles lens_qec.dll via clang++ or g++)
-$env:PYTHONPATH = "python"
-python scripts/verify_all_2min.py
-python tests/test_qec_suite.py
-
-# Or run the all-in-one Windows PowerShell script:
-powershell -ExecutionPolicy Bypass -File .\build_windows.ps1
-```
-
-Full **Stim** circuit-level DEM verification and plot regeneration:
-
-```bash
-pip install stim matplotlib
-PYTHONPATH=python python scripts/verify_all_2min.py --stim-shots 2000 --p-circ 0.001
-PYTHONPATH=python python scripts/plot_stim_benchmarks.py --shots 3000
-```
 
 ---
 
